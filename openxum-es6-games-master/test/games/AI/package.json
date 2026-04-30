@@ -1,0 +1,7 @@
+{
+  "dependencies": {
+    "esm": "^3.2.25",
+    "seedrandom": "^3.0.5",
+    "jison": "^0.4.18"
+  }
+}

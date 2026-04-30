@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta content="width=device-width, initial-scale=1" name="viewport">
+
+    <title>OpenXum</title>
+    <link rel="stylesheet" href="openxum.css">
+    <link crossorigin="anonymous" href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/css/bootstrap.min.css"
+          integrity="sha384-EVSTQN3/azprG1Anm3QDgpJLIm9Nao0Yz1ztcQTwFspd3yD65VohhpuuCOmLASjC" rel="stylesheet">
+    <script crossorigin="anonymous" integrity="sha384-MrcW6ZMFYlzcLA8Nl+NtUVF0sA7MsXsP1UyJoMp4YLEuNSfAP+JcXn/tWtIaxVXM"
+            src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
+
+    <script type="module">
+        import OpenXum from "../../../lib/openxum-browser/index.mjs";
+
+        window.OpenXum = OpenXum;
+    </script>
+    <script>
+        function newGame(name) {
+            const className = name.charAt(0).toUpperCase() + name.slice(1);
+            if (OpenXum[className]) {
+                this.OpenXum.page = new OpenXum.GamePage(
+                    OpenXum,
+                    OpenXum[className],
+                    name,
+                    OpenXum[className].Settings.colors.first,
+                    OpenXum[className].Settings.colors.init,
+                    OpenXum[className].Settings.opponent_color(OpenXum[className].Settings.colors.init),
+                    OpenXum[className].Settings.modes.init,
+                    '-1',
+                    OpenXum.GameType.LOCAL_AI,
+                    '',
+                    '',
+                    false,
+                    OpenXum[className].Settings.ai.random,
+                    winner => {
+                        $('#winnerBodyText').html(`<h4>The winner is ${winner}!</h4>`);
+                        $('#winnerModal').modal('show');
+                    },
+                    null,
+                    null
+                );
+            }
+        }
+    </script>
+</head>
+
+<body>
+<div class="page">
+    <div class="container" id="main">
+        <br>
+
+        <div class="row">
+            <div class="d-flex justify-content-start gap-2">
+                <a class="btn btn-success btn-md active" id="status" href="#">Wait</a>
+                <a class="btn btn-warning btn-md active" href="#" id="new game" onclick="newGame(OpenXum.game_name);">
+                    New game </a>
+                <a class="btn btn-danger btn-md active" data-bs-toggle="modal" href="#moveListModal" id="list"> Move List </a>
+            </div>
+        </div>
+
+        <br>
+        <div class="row">
+            <div class="col-12 text-center" id="boardDiv">
+                <canvas id="board" style="width: 640px;height: 640px;margin: 0 auto;display: block;"></canvas>
+            </div>
+        </div>
+        <br>
+
+        <!-- Winner Modal -->
+        <div aria-hidden="true" class="modal fade" id="winnerModal" tabindex="-1">
+            <div class="modal-dialog">
+                <div class="modal-content">
+                    <div class="modal-header">
+                        <button aria-label="Close" class="btn-close" data-bs-dismiss="modal" type="button"></button>
+                    </div>
+                    <div class="modal-body" id="winnerBodyText"></div>
+                    <div class="modal-footer">
+                        <a class="btn btn-primary" href="#"
+                           onclick="$('#winnerModal').modal('hide'); newGame(OpenXum.game_name);">New game</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="modal fade" id="moveListModal" aria-hidden="true">
+            <div class="modal-dialog">
+                <div class="modal-content">
+                    <div class="modal-header">
+                        <h4 class="modal-title" id="moveListModalLabel">Move list</h4>
+                        <button class="close" data-bs-dismiss="modal">
+                            <span aria-hidden="true">&times;</span>
+                            <span class="sr-only">Close</span>
+                        </button>
+                    </div>
+                    <div class="modal-body" id="moveListBody"></div>
+                </div>
+            </div>
+        </div>
+
+
+    </div>
+</div>
+
+
+<script>
+    $(document).ready(function () {
+        OpenXum.page = null;
+        OpenXum.game_name = 'kudosata';
+    });
+</script>
+</body>
+</html>

@@ -1,0 +1,16 @@
+{
+  "name": "openxum-ws-node-test",
+  "version": "1.0.0",
+  "description": "Tests of C++ Web service for OpenXum",
+  "main": "test_cpp_ws.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1",
+    "start": "node test_cpp_ws.js"
+  },
+  "author": "Eric RAMAT",
+  "license": "GPL-3.0",
+  "dependencies": {
+    "esm": "^3.2.25",
+    "ws": "^8.13.0"
+  }
+}
